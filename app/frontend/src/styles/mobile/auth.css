@@ -1,0 +1,113 @@
+/* Mobile-only layout; the desktop split panel is not loaded below 768px. */
+:root {
+  --blue: #2563eb;
+  --ink: #0b1528;
+  --muted: #64748b;
+  --line: #dbe2ea;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: start center;
+  padding: 0;
+  background: #f4f6f9;
+}
+
+.auth-card {
+  width: min(100%, 560px);
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  background: #fff;
+  box-shadow: none;
+}
+
+/* Keep a compact brand header and hide desktop-only sidebar details. */
+.brand-panel {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 72px;
+  padding: 10px 20px;
+  background: linear-gradient(145deg, #0b1528, #2563eb);
+}
+
+.register-brand-panel {
+  padding: 10px 20px;
+}
+
+.register-brand-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.register-brand-content,
+.register-brand-footer {
+  display: none;
+}
+
+.register-brand-logo {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.register-brand-panel .brand-name {
+  font-size: 20px;
+  line-height: 1;
+  color: #fff;
+}
+
+.register-brand-sub {
+  font-size: 8px;
+  letter-spacing: .5px;
+  color: #d4e0ff;
+}
+
+.form-panel {
+  min-width: 0;
+  display: grid;
+  place-items: start center;
+  padding: 32px 20px 40px;
+}
+
+.login-form-logo {
+  display: none;
+}
+
+.auth-wrap,
+.register-wrap {
+  width: min(460px, 100%);
+  min-width: 0;
+}
+
+h2 {
+  font-size: 26px;
+}
+
+input,
+select {
+  min-width: 0;
+  height: 48px;
+}
+
+.row {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.submit {
+  width: 100%;
+  min-height: 48px;
+}
+
+.auth-link {
+  line-height: 1.5;
+}

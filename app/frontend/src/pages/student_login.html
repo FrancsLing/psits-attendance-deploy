@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | PSITS Campus Attendance</title>
+  <link rel="stylesheet" href="../styles/shared/base.css">
+  <link rel="stylesheet" href="../styles/mobile/auth.css" media="(max-width: 767px)">
+  <link rel="stylesheet" href="../styles/desktop/auth.css" media="(min-width: 768px)">
+</head>
+<body>
+  <main class="auth-card">
+    <aside class="brand-panel register-brand-panel">
+      <div class="register-brand-header">
+        <img class="register-brand-logo" src="../components/PSITS Logo.png" alt="PSITS CTU-Tuburan Chapter logo">
+        <span class="register-brand-copy">
+          <span class="brand-name">PSITS</span>
+          <span class="register-brand-sub">CAMPUS ATTENDANCE</span>
+        </span>
+      </div>
+      <div class="register-brand-content">
+        <h1 class="login-brand-title">Welcome back</h1>
+        <p>Sign in to access your campus attendance and personal QR pass.</p>
+        <ol class="register-steps">
+          <li>
+            <span class="register-step-num">01</span>
+            <span><strong>Sign in with your email or Student ID</strong><small>Use the account you created.</small></span>
+          </li>
+          <li>
+            <span class="register-step-num">02</span>
+            <span><strong>Check in at the BSIT Building</strong><small>Your location confirms your arrival.</small></span>
+          </li>
+          <li>
+            <span class="register-step-num">03</span>
+            <span><strong>Show your personal QR pass</strong><small>Officers verify your attendance.</small></span>
+          </li>
+        </ol>
+      </div>
+      <div class="register-brand-footer">
+        <span class="register-secured">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+          Built for BSIT. Secured by PSITS.
+        </span>
+        <small>Campus access · Verified attendance</small>
+      </div>
+    </aside>
+
+    <section class="form-panel">
+      <img class="login-form-logo" src="../components/PSITS Logo.png" alt="PSITS CTU-Tuburan Chapter logo">
+      <div class="auth-wrap">
+        <div class="eyebrow">Welcome back</div>
+        <h2>Sign in to PSITS</h2>
+
+        <form id="loginForm">
+          <label class="field" for="identifier">Email or Student ID</label>
+          <input type="text" id="identifier" name="identifier" placeholder="user@gmail.com or 5250000" autocomplete="username" required>
+
+          <label class="field" for="password">Password</label>
+          <div class="password-input-wrap">
+            <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" minlength="8" required>
+            <button type="button" class="password-toggle" id="passwordToggle" aria-label="Show password" aria-pressed="false">
+              <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a15.7 15.7 0 0 1-3.1 3.9"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/></svg>
+            </button>
+          </div>
+
+          <p id="loginAlert" role="alert" aria-live="polite" hidden style="color:#b91c1c;font-size:0.875rem;margin:0 0 12px;"></p>
+          <button type="submit" class="submit">Sign in</button>
+        </form>
+
+        <p class="auth-link">Do not have an account? <a href="student_register.html">Create an account</a></p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="../scripts/authentication.js"></script>
+</body>
+</html>

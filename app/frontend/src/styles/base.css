@@ -1,0 +1,253 @@
+/* Shared colors and typography for every screen. */
+:root {
+  color-scheme: light;
+  --navy: #0B1528;
+  --canvas: #F4F6F9;
+  --surface: #FFFFFF;
+  --primary: #2563EB;
+  --success-bg: #ECFDF5;
+  --success: #10B981;
+  --warning-bg: #FEF3C7;
+  --warning: #D97706;
+  --disabled: #E2E8F0;
+  --muted: #64748B;
+  --text: #0F172A;
+  --danger: #DC2626;
+  --danger-bg: #FEF2F2;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Keep element sizing predictable across browsers. */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--canvas);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--primary);
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, .35);
+  outline-offset: 2px;
+}
+
+/* Shared form controls and validation states. */
+.field {
+  min-width: 0;
+}
+
+.field label {
+  display: block;
+  margin: 0 0 7px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.field input, .field select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 13px;
+  border: 1px solid #E2E8F0;
+  border-radius: 9px;
+  outline: none;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.field input::placeholder {
+  color: #94A3B8;
+}
+
+.field input:focus, .field select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+}
+
+.field input[aria-invalid="true"], .field select[aria-invalid="true"] {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, .07);
+}
+
+.field select {
+  appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364758B' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 48px;
+}
+
+.eye-toggle {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.eye-toggle[aria-pressed="false"]::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.eye-icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.eye-toggle[aria-pressed="true"] .eye-icon {
+  color: var(--primary);
+}
+
+.helper-text {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.field-error {
+  display: block;
+  min-height: 0;
+  margin-top: 5px;
+  color: var(--danger);
+  font-size: 13px;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+/* Reusable buttons, alerts, and placeholder cards. */
+.primary-button, .secondary-button {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primary-button {
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: white;
+}
+
+.primary-button:hover {
+  background: #1D4ED8;
+}
+
+.primary-button:disabled {
+  background: #93AEEB;
+  border-color: #93AEEB;
+  cursor: not-allowed;
+}
+
+.secondary-button {
+  border: 1px solid #D8E1EF;
+  background: var(--surface);
+  color: var(--primary);
+}
+
+.secondary-button:hover {
+  border-color: var(--primary);
+  background: #F8FAFF;
+}
+
+.form-alert {
+  margin: 0 0 14px;
+  padding: 12px;
+  border: 1px solid #FECACA;
+  border-radius: 9px;
+  background: var(--danger-bg);
+  color: #B91C1C;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.form-alert.success {
+  border-color: #A7F3D0;
+  background: var(--success-bg);
+  color: #047857;
+}
+
+.signin-link {
+  color: var(--muted);
+  text-align: center;
+}
+
+.signin-link a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.placeholder-card {
+  padding: 24px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 3px 12px rgba(15, 23, 42, .05);
+}
+
+.placeholder-card h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+.placeholder-card p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}

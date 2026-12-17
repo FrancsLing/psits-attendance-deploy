@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111a30">
+  <title>Manage Admins | PSITS Attendance</title>
+  <link rel="stylesheet" href="../../styles/mobile/manage-admins.css">
+  <script type="module" src="../../scripts/mobile/manage-admins.js"></script>
+</head>
+<body>
+  <main class="manage-admins-page">
+    <header class="page-header">
+      <a class="back-link" href="./admin_home_mobile.html" aria-label="Back to admin homepage">
+        <span aria-hidden="true">&lsaquo;</span> PSITS / ADMIN HOME
+      </a>
+      <h1>Manage Admins</h1>
+      <p>Promote registered students to admin or create a new admin account.</p>
+    </header>
+
+    <div class="manage-content">
+      <div class="mode-tabs" role="tablist" aria-label="Admin management options">
+        <button id="tabPromote" class="mode-tab active" type="button" role="tab" aria-selected="true" aria-controls="promotePanel">Promote Student</button>
+        <button id="tabAdd" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="addAdminPanel">Add New Admin</button>
+      </div>
+
+      <p class="status-banner" id="adminActionStatus" role="status" aria-live="polite"></p>
+
+      <section id="promotePanel" role="tabpanel" aria-labelledby="tabPromote">
+        <label class="sr-only" for="userSearchInput">Search name, Student ID, email, or section</label>
+        <input id="userSearchInput" class="search-input" type="search" placeholder="Search name, Student ID, email, or section">
+
+        <div class="filter-chips" id="roleFilterChips" role="group" aria-label="Filter users by role">
+          <button class="chip active" type="button" data-role="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-role="student" aria-pressed="false">Students</button>
+          <button class="chip" type="button" data-role="admin" aria-pressed="false">Admins</button>
+        </div>
+
+        <section class="user-list" id="userList" aria-label="Registered accounts"></section>
+      </section>
+
+      <section id="addAdminPanel" class="add-panel" role="tabpanel" aria-labelledby="tabAdd" hidden>
+        <form id="addAdminForm" class="admin-form">
+          <div class="field">
+            <label for="adminFullName">Full Name</label>
+            <input id="adminFullName" name="fullName" type="text" placeholder="Enter full name" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="adminStudentId">Admin ID Number</label>
+            <input id="adminStudentId" name="studentId" type="text" placeholder="e.g. 1000002" inputmode="numeric" minlength="7" maxlength="7" pattern="[0-9]{7}" title="Enter a 7-digit ID." required>
+          </div>
+
+          <div class="field">
+            <label for="adminEmail">Email</label>
+            <input id="adminEmail" name="email" type="email" placeholder="officer@psits.local" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <label for="adminPassword">Password</label>
+            <input id="adminPassword" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required>
+          </div>
+
+          <button class="submit-button" id="createAdminBtn" type="submit">Create Admin Account</button>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account | PSITS Campus Attendance</title>
+  <link rel="stylesheet" href="../styles/shared/base.css">
+  <link rel="stylesheet" href="../styles/mobile/auth.css" media="(max-width: 767px)">
+  <link rel="stylesheet" href="../styles/desktop/auth.css" media="(min-width: 768px)">
+</head>
+<body>
+  <main class="auth-card">
+    <aside class="brand-panel register-brand-panel">
+      <div class="register-brand-header">
+        <img class="register-brand-logo" src="../components/PSITS Logo.png" alt="PSITS CTU-Tuburan Chapter logo">
+        <span class="register-brand-copy">
+          <span class="brand-name">PSITS</span>
+          <span class="register-brand-sub">CAMPUS ATTENDANCE</span>
+        </span>
+      </div>
+      <div class="register-brand-content">
+        <h1>Your campus.<br>Your community.<br>Every moment accounted for.</h1>
+        <p>One secure place for BSIT students and PSITS officers to come together.</p>
+        <ol class="register-steps">
+          <li>
+            <span class="register-step-num">01</span>
+            <span><strong>Create your campus account</strong><small>Use your student ID and email.</small></span>
+          </li>
+          <li>
+            <span class="register-step-num">02</span>
+            <span><strong>Check in at the BSIT Building</strong><small>Your location confirms your arrival.</small></span>
+          </li>
+          <li>
+            <span class="register-step-num">03</span>
+            <span><strong>Leave with officer verification</strong><small>Present your personal QR pass.</small></span>
+          </li>
+        </ol>
+      </div>
+      <div class="register-brand-footer">
+        <span class="register-secured">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+          Built for BSIT. Secured by PSITS.
+        </span>
+        <small>Campus access · Verified attendance</small>
+      </div>
+    </aside>
+    <section class="form-panel">
+      <div class="auth-wrap register-wrap">
+        <div class="eyebrow">Welcome to your campus</div>
+        <h2>Create your own account</h2>
+        <form id="registerForm">
+          <label class="field" for="fullname">Full Name</label>
+          <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" autocomplete="name" required>
+          <div class="row">
+            <div>
+              <label class="field" for="studentid">Student ID Number</label>
+              <input type="text" id="studentid" name="studentid" placeholder="e.g. 5250000" inputmode="numeric" minlength="7" maxlength="7" pattern="[0-9]{7}" title="Enter a 7-digit Student ID." required>
+            </div>
+            <div>
+              <label class="field" for="section">Year &amp; Section</label>
+              <select id="section" name="section" required>
+                <option value="" selected disabled>Select section</option>
+                <optgroup label="1st Year">
+                  <option value="BSIT-1A">BSIT-1A</option>
+                  <option value="BSIT-1B">BSIT-1B</option>
+                  <option value="BSIT-1C">BSIT-1C</option>
+                  <option value="BSIT-1D">BSIT-1D</option>
+                  <option value="BSIT-1E">BSIT-1E</option>
+                  <option value="BSIT-1TAB">BSIT-1TAB</option>
+                </optgroup>
+                <optgroup label="2nd Year">
+                  <option value="BSIT-2A">BSIT-2A</option>
+                  <option value="BSIT-2B">BSIT-2B</option>
+                  <option value="BSIT-2C">BSIT-2C</option>
+                  <option value="BSIT-2D">BSIT-2D</option>
+                  <option value="BSIT-2E">BSIT-2E</option>
+                  <option value="BSIT-2F">BSIT-2F</option>
+                  <option value="BSIT-2TAB">BSIT-2TAB</option>
+                </optgroup>
+                <optgroup label="3rd Year">
+                  <option value="BSIT-3A">BSIT-3A</option>
+                  <option value="BSIT-3B">BSIT-3B</option>
+                  <option value="BSIT-3TAB">BSIT-3TAB</option>
+                </optgroup>
+                <optgroup label="4th Year">
+                  <option value="BSIT-4A">BSIT-4A</option>
+                  <option value="BSIT-4B">BSIT-4B</option>
+                  <option value="BSIT-4TAB">BSIT-4TAB</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+          <label class="field" for="email">Student Email</label>
+          <input type="email" id="email" name="email" placeholder="user@gmail.com" autocomplete="email" required>
+          <label class="field" for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Create a strong password" autocomplete="new-password" minlength="8" required>
+          <button type="submit" class="submit">Create account</button>
+        </form>
+        <p class="auth-link">Already have an account? <a href="student_login.html">Sign in</a></p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="../scripts/authentication.js"></script>
+</body>
+</html>

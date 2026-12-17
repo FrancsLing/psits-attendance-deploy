@@ -1,0 +1,7 @@
+{
+  "name": "psits-attendance-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Presentation and API consumption layer",
+  "type": "module"
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSITS - Create Account</title>
+  <link rel="stylesheet" href="../styles/mobile/mobileRegistration.css">
+</head>
+<body>
+  <main class="phone-screen">
+    <header class="header">
+      <p class="brand">PSITS / BSIT BUILDING</p>
+      <h1>Create your account</h1>
+      <p class="subtitle">Join PSITS. Make every check-in count.</p>
+    </header>
+
+    <section class="form-area">
+      <form id="registrationForm" novalidate>
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" autocomplete="name" minlength="2" maxlength="100" required aria-describedby="fullName-error">
+          <p class="field-error" id="fullName-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="studentId">Student ID</label>
+            <input type="text" id="studentId" name="studentId" placeholder="e.g. 5250000" inputmode="numeric" minlength="7" maxlength="7" pattern="[0-9]{7}" title="Enter a 7-digit Student ID." required aria-describedby="studentId-error">
+            <p class="field-error" id="studentId-error" aria-live="polite"></p>
+          </div>
+          <div class="field section-field">
+            <label for="section">Year &amp; Section</label>
+            <select id="section" name="section" required aria-describedby="section-error">
+              <option value="" selected disabled>Select</option>
+              <optgroup label="1st Year">
+                <option value="BSIT-1A">BSIT-1A</option>
+                <option value="BSIT-1B">BSIT-1B</option>
+                <option value="BSIT-1C">BSIT-1C</option>
+                <option value="BSIT-1D">BSIT-1D</option>
+                <option value="BSIT-1E">BSIT-1E</option>
+                <option value="BSIT-1TAB">BSIT-1TAB</option>
+              </optgroup>
+              <optgroup label="2nd Year">
+                <option value="BSIT-2A">BSIT-2A</option>
+                <option value="BSIT-2B">BSIT-2B</option>
+                <option value="BSIT-2C">BSIT-2C</option>
+                <option value="BSIT-2D">BSIT-2D</option>
+                <option value="BSIT-2E">BSIT-2E</option>
+                <option value="BSIT-2F">BSIT-2F</option>
+                <option value="BSIT-2TAB">BSIT-2TAB</option>
+              </optgroup>
+              <optgroup label="3rd Year">
+                <option value="BSIT-3A">BSIT-3A</option>
+                <option value="BSIT-3B">BSIT-3B</option>
+                <option value="BSIT-3TAB">BSIT-3TAB</option>
+              </optgroup>
+              <optgroup label="4th Year">
+                <option value="BSIT-4A">BSIT-4A</option>
+                <option value="BSIT-4B">BSIT-4B</option>
+                <option value="BSIT-4TAB">BSIT-4TAB</option>
+              </optgroup>
+            </select>
+            <p class="field-error" id="section-error" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="schoolEmail">Student email</label>
+          <input type="email" id="schoolEmail" name="schoolEmail" placeholder="user@gmail.com" autocomplete="email" required aria-describedby="schoolEmail-error">
+          <p class="field-error" id="schoolEmail-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="password" name="password" placeholder="Create a password" autocomplete="new-password" minlength="8" required aria-describedby="password-error">
+            <button class="toggle-password" type="button" data-target="password" aria-label="Show password" aria-pressed="false">
+              <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a15.7 15.7 0 0 1-3.1 3.9"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/></svg>
+            </button>
+          </div>
+          <p class="field-error" id="password-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">Confirm password</label>
+          <div class="password-wrap">
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password" autocomplete="new-password" minlength="8" required aria-describedby="confirmPassword-error">
+            <button class="toggle-password" type="button" data-target="confirmPassword" aria-label="Show confirm password" aria-pressed="false">
+              <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a15.7 15.7 0 0 1-3.1 3.9"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/></svg>
+            </button>
+          </div>
+          <p class="field-error" id="confirmPassword-error" aria-live="polite"></p>
+        </div>
+
+        <p class="helper-note"><span class="lock-icon">⌑</span>Use at least 8 characters. Your location is only checked during attendance.</p>
+        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+        <button class="submit-button" type="submit">Create Account</button>
+      </form>
+      <p class="sign-in-text">Already a member? <a href="../../index.html?page=login" id="signInLink">Sign in</a></p>
+    </section>
+    <div class="home-indicator"></div>
+  </main>
+  <script type="module" src="../scripts/mobileRegistration.js"></script>
+</body>
+</html>

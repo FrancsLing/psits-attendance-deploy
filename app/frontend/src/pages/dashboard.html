@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSITS Attendance Admin</title>
+  <link rel="stylesheet" href="../styles/mobile/dashboard.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top-header">
+      <div class="brand">PSITS / BSIT BUILDING</div>
+      <h1>PSITS Attendance<br>Admin</h1>
+      <p>A clear view of every check-in.</p>
+    </header>
+
+    <section class="dashboard-content">
+      <label class="sr-only" for="sectionFilter">Filter by section</label>
+      <div class="filter-wrap">
+        <select id="sectionFilter" class="section-filter">
+          <option value="all">All Sections</option>
+          <option value="BSIT 1A">BSIT 1A</option>
+          <option value="BSIT 1B">BSIT 1B</option>
+          <option value="BSIT 1C">BSIT 1C</option>
+          <option value="BSIT 1D">BSIT 1D</option>
+          <option value="BSIT 1E">BSIT 1E</option>
+          <option value="BSIT 1TAB">BSIT 1TAB</option>
+          <option value="BSIT 2A">BSIT 2A</option>
+          <option value="BSIT 2B">BSIT 2B</option>
+          <option value="BSIT 2C">BSIT 2C</option>
+          <option value="BSIT 2D">BSIT 2D</option>
+          <option value="BSIT 2E">BSIT 2E</option>
+          <option value="BSIT 2F">BSIT 2F</option>
+          <option value="BSIT 2TAB">BSIT 2TAB</option>
+          <option value="BSIT 3A">BSIT 3A</option>
+          <option value="BSIT 3B">BSIT 3B</option>
+          <option value="BSIT 3TAB">BSIT 3TAB</option>
+          <option value="BSIT 4A">BSIT 4A</option>
+          <option value="BSIT 4B">BSIT 4B</option>
+          <option value="BSIT 4TAB">BSIT 4TAB</option>
+        </select>
+        <span class="chevron">⌄</span>
+      </div>
+
+      <div id="sessionList" class="empty-state">
+        <h2>No Session</h2>
+        <p>There are no available sessions at the moment.</p>
+      </div>
+    </section>
+
+    <button class="create-button" id="createSessionBtn" type="button">
+      <span class="plus">+</span> Create Session
+    </button>
+
+    <p class="footer-note">PSITS Building · Location-based attendance</p>
+  </main>
+
+  <script src="../scripts/dashboard.js"></script>
+</body>
+</html>

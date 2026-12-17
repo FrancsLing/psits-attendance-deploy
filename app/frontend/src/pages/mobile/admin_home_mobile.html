@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111a30">
+  <title>Admin Home | PSITS Attendance</title>
+  <link rel="stylesheet" href="../../styles/mobile/admin-home.css">
+  <script type="module" src="../../scripts/mobile/admin-home.js"></script>
+</head>
+<body>
+  <main class="admin-home-page">
+    <header class="top-header">
+      <div class="header-topline">
+        <span class="brand">PSITS / ADMIN PORTAL</span>
+        <button id="signOutBtn" class="sign-out-btn" type="button">Sign out</button>
+      </div>
+      <h1 id="adminGreeting">Admin Home</h1>
+      <p>Manage attendance sessions and review student attendance.</p>
+    </header>
+
+    <section class="home-content" aria-labelledby="menu-heading">
+      <div class="section-heading">
+        <p class="eyebrow">ADMIN MENU</p>
+        <h2 id="menu-heading">What would you like to do?</h2>
+      </div>
+
+      <div class="action-list">
+        <a class="action-card" href="./admin_dashboard_mobile.html">
+          <span class="action-icon action-icon-sessions" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+              <path d="M16 2v4"></path>
+              <path d="M8 2v4"></path>
+              <path d="M3 10h18"></path>
+            </svg>
+          </span>
+          <span class="action-copy">
+            <strong>View Sessions</strong>
+            <span>See your attendance sessions or create a new session for all BSIT students.</span>
+          </span>
+          <span class="action-chevron" aria-hidden="true">&rsaquo;</span>
+        </a>
+
+        <a class="action-card" href="./attendance_log_mobile.html">
+          <span class="action-icon action-icon-attendance" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+              <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+              <path d="m9 14 2 2 4-4"></path>
+            </svg>
+          </span>
+          <span class="action-copy">
+            <strong>View Attendance for Session</strong>
+            <span>Review time-in, late, and time-out records for a session.</span>
+          </span>
+          <span class="action-chevron" aria-hidden="true">&rsaquo;</span>
+        </a>
+
+        <a class="action-card" href="./manage_admins_mobile.html">
+          <span class="action-icon action-icon-admins" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l7 3v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3z"></path>
+              <path d="m9.5 12 1.7 1.7 3.3-3.5"></path>
+            </svg>
+          </span>
+          <span class="action-copy">
+            <strong>Manage Admins</strong>
+            <span>Promote a registered student to admin or add a new admin account.</span>
+          </span>
+          <span class="action-chevron" aria-hidden="true">&rsaquo;</span>
+        </a>
+
+        <a class="action-card" id="studentAttendanceCard" href="../studentdashboard.html">
+          <span class="action-icon action-icon-checkin" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"></path>
+              <circle cx="12" cy="11" r="2.2"></circle>
+            </svg>
+          </span>
+          <span class="action-copy">
+            <strong>My Attendance (Time In / Out)</strong>
+            <span>Check in and time out for active sessions as a BSIT student.</span>
+          </span>
+          <span class="action-chevron" aria-hidden="true">&rsaquo;</span>
+        </a>
+      </div>
+    </section>
+
+    <p class="footer-note">PSITS Building &middot; Location-based attendance</p>
+  </main>
+</body>
+</html>

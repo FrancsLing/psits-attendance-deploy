@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111a30">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Preview session | PSITS Attendance</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../../styles/mobile/preview-session.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script type="module" src="../../scripts/mobile/preview-session.js"></script>
+</head>
+<body>
+  <main class="preview-page">
+    <header class="page-header">
+      <a class="back-link" href="./set_location.html" aria-label="Back to location setup">
+        <span aria-hidden="true">&lsaquo;</span> PSITS / ATTENDANCE
+      </a>
+      <h1>Preview session</h1>
+      <p class="step-label">STEP 03 OF 03 <span aria-hidden="true">/</span> PREVIEW &amp; PUBLISH</p>
+    </header>
+
+    <div class="preview-content">
+      <section class="zone-section" aria-labelledby="zone-heading">
+        <div class="zone-heading-row">
+          <div>
+            <h2 id="zone-heading">Check-in &amp; check-out zone</h2>
+            <p class="zone-subtitle">Students must be inside this geofence to check in and time out.</p>
+          </div>
+          <a class="edit-link" href="./set_location.html">Edit zone</a>
+        </div>
+
+        <div class="map-frame">
+          <div id="previewMap" role="img" aria-label="Map preview of the check-in and check-out zone."></div>
+          <span class="north-indicator" aria-hidden="true">N &uarr;</span>
+          <span class="zone-radius-badge" id="zoneRadiusBadge">30m radius</span>
+          <div class="map-location-label" id="previewMapLabel">Location not set</div>
+          <p class="map-credit">Tiles <a href="https://www.esri.com/" target="_blank" rel="noreferrer">&copy; Esri</a></p>
+        </div>
+        <p class="map-error" id="previewMapError" role="status" aria-live="polite">Loading map&hellip;</p>
+        <p class="coordinates" id="previewCoordinates">10.718498, 123.819781</p>
+      </section>
+
+      <section class="summary-card" aria-labelledby="summary-eyebrow">
+        <p class="summary-eyebrow" id="summary-eyebrow">READY TO PUBLISH</p>
+        <h2 class="summary-title" id="summaryTitle">Session details not set</h2>
+        <p class="summary-meta" id="summaryMeta">All BSIT Students &middot; Date not set</p>
+
+        <ul class="summary-rows">
+          <li class="summary-row">
+            <svg class="row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3 2"></path>
+            </svg>
+            <span id="summaryTime">Start and end time not set</span>
+          </li>
+          <li class="summary-row">
+            <svg class="row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"></path>
+              <circle cx="12" cy="11" r="2.2"></circle>
+            </svg>
+            <span id="summaryLocation">Location not set</span>
+          </li>
+        </ul>
+
+        <p class="summary-late" id="summaryLate">Late cutoff not set</p>
+      </section>
+
+      <p class="timeout-note">Time-out verification will use an automatic 4-digit code rotated every 5 minutes by the server.</p>
+      <p class="form-message" id="previewMessage" role="status" aria-live="polite"></p>
+      <button class="publish-button" id="publishSessionBtn" type="button">Publish &amp; Open Session</button>
+    </div>
+  </main>
+</body>
+</html>

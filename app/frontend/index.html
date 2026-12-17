@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSITS Attendance</title>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const page = (params.get("page") || "login").toLowerCase();
+    const isMobile = Boolean(window.matchMedia && window.matchMedia("(max-width: 767px)").matches);
+
+    let targetUrl;
+    if (page === "register") {
+      targetUrl = isMobile ? "src/pages/mobileRegistration.html" : "src/pages/registration.html";
+    } else {
+      targetUrl = isMobile ? "src/pages/student-login.html" : "src/pages/student_login.html";
+    }
+
+    window.location.replace(targetUrl);
+  </script>
+</head>
+<body>
+  <noscript>
+    <a href="src/pages/student_login.html">Continue to PSITS Attendance login</a>
+  </noscript>
+</body>
+</html>

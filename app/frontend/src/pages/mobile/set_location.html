@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111a30">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Set location | PSITS Attendance</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../../styles/mobile/set-location.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script type="module" src="../../scripts/mobile/set-location.js"></script>
+</head>
+<body>
+  <main class="location-page">
+    <header class="page-header">
+      <a class="back-link" href="./create_session.html" aria-label="Back to session details">
+        <span aria-hidden="true">&lsaquo;</span> PSITS / ATTENDANCE
+      </a>
+      <h1>Define the check-in zone</h1>
+      <p class="step-label">STEP 02 OF 03 <span aria-hidden="true">/</span> LOCATION &amp; RADIUS</p>
+    </header>
+
+    <form class="location-form" id="locationForm">
+      <div class="map-frame">
+        <div id="locationMap" role="application" aria-label="Map. Tap or drag the marker to set the check-in location."></div>
+        <span class="north-indicator" aria-hidden="true">N ↑</span>
+        <div class="map-location-label" id="mapLocationLabel">Selected location</div>
+        <p class="map-credit">Tiles <a href="https://www.esri.com/" target="_blank" rel="noreferrer">&copy; Esri</a></p>
+      </div>
+      <p class="map-error" id="mapError" role="status" aria-live="polite">Loading map…</p>
+
+      <section class="radius-section" aria-labelledby="radius-heading">
+        <div class="radius-heading-row">
+          <h2 id="radius-heading">Allowed radius</h2>
+          <output id="radiusValue" for="radiusSlider">30m</output>
+        </div>
+        <label class="sr-only" for="radiusSlider">Allowed check-in radius</label>
+        <input id="radiusSlider" type="range" min="0" max="3" step="1" value="1">
+        <div class="radius-ticks" aria-hidden="true"><span>15m</span><span>30m</span><span>60m</span><span>100m</span></div>
+      </section>
+
+      <div class="field location-name-field">
+        <label for="locationName">Location name</label>
+        <input id="locationName" name="locationName" type="text" maxlength="80" placeholder="Name this location" required>
+      </div>
+
+      <p class="coordinates" id="coordinatesText">10.718498, 123.819781</p>
+      <p class="form-message" id="locationMessage" role="status" aria-live="polite"></p>
+      <button class="next-button" type="submit">Next: Preview Session</button>
+    </form>
+  </main>
+</body>
+</html>

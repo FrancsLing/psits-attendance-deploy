@@ -1,0 +1,250 @@
+/* Desktop-only split layout; shared controls remain in base.css. */
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.auth-card {
+  width: min(1080px, 100%);
+  min-height: 680px;
+  display: grid;
+  grid-template-columns: 42% 58%;
+  background: #fff;
+  box-shadow: 0 12px 40px rgba(30, 58, 158, .12);
+}
+
+.brand-panel {
+  padding: 42px;
+  color: #fff;
+  background: linear-gradient(160deg, #1c3aa9, #2549c9 55%, #2f63ee);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.brand-panel h1 {
+  max-width: 380px;
+  margin: 36px 0 18px;
+  font-size: 36px;
+  line-height: 1.12;
+}
+
+.brand-panel p {
+  max-width: 380px;
+  line-height: 1.7;
+  color: #dbe6ff;
+}
+
+.brand-footer {
+  color: #dbe6ff;
+  font-size: 12px;
+}
+
+.form-panel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 48px;
+}
+
+.login-form-logo {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.auth-wrap {
+  width: min(460px, 100%);
+}
+
+.register-wrap {
+  width: min(520px, 100%);
+}
+
+.row {
+  grid-template-columns: 1fr 1fr;
+}
+
+.row > div {
+  min-width: 0;
+}
+
+/* Shared branded sidebar styling for login and registration. */
+.register-brand-panel {
+  padding: 26px 28px 22px;
+  background: linear-gradient(145deg, #1d3d98, #3269e6);
+}
+
+.register-brand-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.register-brand-logo {
+  width: 76px;
+  height: 76px;
+  flex: none;
+  object-fit: contain;
+  border: 0;
+  border-radius: 50%;
+  outline: 2px solid #000;
+  background: transparent;
+}
+
+.register-brand-copy {
+  display: grid;
+  gap: 2px;
+}
+
+.register-brand-panel .brand-name {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.register-brand-sub {
+  font-size: 9px;
+  letter-spacing: .5px;
+  color: #d4e0ff;
+}
+
+.register-brand-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: 40px;
+}
+
+.register-brand-panel h1 {
+  max-width: 370px;
+  margin: 0 0 16px;
+  font-size: 30px;
+  line-height: 1.32;
+  letter-spacing: -.3px;
+}
+
+.register-brand-panel .login-brand-title {
+  font-size: 40px;
+}
+
+.register-brand-panel p {
+  max-width: 330px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #dbe6ff;
+}
+
+.register-steps {
+  display: grid;
+  gap: 14px;
+  margin: 34px 0 0;
+  padding: 14px 12px;
+  list-style: none;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 11px;
+  background: rgba(15, 35, 130, .45);
+}
+
+.register-steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.register-step-num {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: #dce8ff;
+  color: #2348b8;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.register-steps li > span:last-child {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.register-steps strong {
+  font-size: 9px;
+  line-height: 1.25;
+  color: #fff;
+}
+
+.register-steps small {
+  font-size: 8px;
+  line-height: 1.3;
+  color: #d6e2ff;
+}
+
+.register-brand-footer {
+  margin-top: 24px;
+  font-size: 8px;
+  color: #dce7ff;
+}
+
+.register-secured {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.register-secured svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+.register-brand-footer small {
+  display: block;
+  margin-top: 8px;
+  font-size: 7px;
+  color: rgba(255, 255, 255, .7);
+}
+
+/* Keep the sidebar readable on narrower desktop and tablet widths. */
+@media (min-width: 768px) and (max-width: 860px) {
+  .brand-panel {
+    padding: 28px;
+  }
+
+  .brand-panel h1 {
+    font-size: 28px;
+    margin: 30px 0 16px;
+  }
+
+  .register-brand-panel {
+    padding: 24px 20px 20px;
+  }
+
+  .register-brand-content {
+    padding-top: 32px;
+  }
+
+  .register-brand-panel h1 {
+    font-size: 25px;
+  }
+
+  .register-brand-panel .login-brand-title {
+    font-size: 36px;
+  }
+
+  .register-steps {
+    gap: 11px;
+    margin-top: 24px;
+    padding: 12px 10px;
+  }
+}

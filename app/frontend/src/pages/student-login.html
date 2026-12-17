@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B1528">
+  <title>Sign In | PSITS Attendance</title>
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/mobile/student-login.css">
+  <script type="module" src="../scripts/authentication.js"></script>
+</head>
+<body>
+  <main class="phone-frame">
+    <header class="auth-header login-header">
+      <img class="chapter-logo" src="../assets/PSITS_Logo.png" alt="PSITS CTU-Tuburan Chapter logo">
+      <p class="context-label">PSITS / BSIT BUILDING</p>
+      <h1>WELCOME BACK</h1>
+      <p class="header-subtitle">Sign in to your campus attendance.</p>
+    </header>
+
+    <section class="auth-content login-content" aria-label="Sign in">
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginIdentifier">Student ID or school email</label>
+          <input id="loginIdentifier" name="identifier" type="text" placeholder="5250530"
+                 autocomplete="username" required>
+          <small class="field-error" id="identifierError"></small>
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <div class="password-wrap">
+            <input id="loginPassword" name="password" type="password" placeholder="Enter your password"
+                   autocomplete="current-password" minlength="8" required>
+            <button class="eye-toggle" type="button" data-toggle-password="loginPassword"
+                    aria-label="Show password" aria-pressed="false">
+              <svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2.5 12s3.5-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.5 5.5-9.5 5.5S2.5 12 2.5 12Z"/>
+                <circle cx="12" cy="12" r="2.7"/>
+              </svg>
+            </button>
+          </div>
+          <small class="field-error" id="passwordError"></small>
+          <p class="helper-text">♙ &nbsp;Use the account linked to your PSITS membership.</p>
+        </div>
+
+        <div class="form-alert" id="loginAlert" role="alert" aria-live="polite" hidden></div>
+        <button class="primary-button" id="loginButton" type="submit">Sign In</button>
+      </form>
+
+      <div class="signup-separator"><span></span><p>New to PSITS?</p><span></span></div>
+      <a class="secondary-button" href="../../index.html?page=register">Create a student account</a>
+      <footer class="auth-footer">
+        Philippine Society of Information Technology Students<br>
+        BSIT Building · Credits-based attendance
+      </footer>
+    </section>
+    <div class="home-indicator" aria-hidden="true"></div>
+  </main>
+</body>
+</html>

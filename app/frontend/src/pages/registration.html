@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0B1528">
+    <title>Create your account | PSITS Attendance</title>
+    <link rel="stylesheet" href="../styles/shared/registration.css">
+    <link rel="stylesheet" href="../styles/mobile/registration.css" media="(max-width: 600px)">
+    <script type="module" src="../scripts/registration.js"></script>
+  </head>
+  <body>
+    <main class="registration-layout">
+      <header class="registration-header">
+        <a class="brand" href="../../index.html" aria-label="PSITS Attendance home">
+          <span class="brand-mark" aria-hidden="true">P</span>
+          <span>PSITS <span class="brand-light">Attendance</span></span>
+        </a>
+        <div class="header-copy">
+          <p class="eyebrow">STUDENT ACCOUNT</p>
+          <h1>Create your account</h1>
+          <p>Join PSITS. Make every check-in count.</p>
+        </div>
+      </header>
+
+      <section class="registration-card" aria-labelledby="form-title">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">GET STARTED</p>
+            <h2 id="form-title">Student registration</h2>
+          </div>
+          <span class="secure-mark" aria-hidden="true">✓</span>
+        </div>
+
+        <form id="registration-form" novalidate>
+          <div class="field">
+            <label for="full-name">Full Name</label>
+            <input id="full-name" name="fullName" type="text" autocomplete="name"
+              placeholder="e.g. Alex Dela Cruz" required minlength="2" maxlength="100"
+              aria-describedby="full-name-error">
+            <p class="field-error" id="full-name-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="student-id">Student ID</label>
+              <input id="student-id" name="studentId" type="text" autocomplete="off"
+                placeholder="2024-0318" inputmode="numeric" required
+                aria-describedby="student-id-hint student-id-error">
+              <p class="field-hint" id="student-id-hint">Format: 4 digits, a hyphen, then 4 digits.</p>
+              <p class="field-error" id="student-id-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="section">Section</label>
+              <select id="section" name="section" required aria-describedby="section-error">
+                <option value="">Select your section</option>
+                <option value="BSIT 1A">BSIT 1A</option>
+                <option value="BSIT 1B">BSIT 1B</option>
+                <option value="BSIT 1C">BSIT 1C</option>
+                <option value="BSIT 1D">BSIT 1D</option>
+                <option value="BSIT 1E">BSIT 1E</option>
+                <option value="BSIT 1F">BSIT 1F</option>
+                <option value="BSIT 2A">BSIT 2A</option>
+                <option value="BSIT 2B">BSIT 2B</option>
+                <option value="BSIT 2C">BSIT 2C</option>
+                <option value="BSIT 2D">BSIT 2D</option>
+                <option value="BSIT 2E">BSIT 2E</option>
+                <option value="BSIT 2F">BSIT 2F</option>
+                <option value="BSIT 3A">BSIT 3A</option>
+                <option value="BSIT 3B">BSIT 3B</option>
+                <option value="BSIT 3C">BSIT 3C</option>
+                <option value="BSIT 3D">BSIT 3D</option>
+                <option value="BSIT 3E">BSIT 3E</option>
+                <option value="BSIT 3F">BSIT 3F</option>
+                <option value="BSIT 4A">BSIT 4A</option>
+                <option value="BSIT 4B">BSIT 4B</option>
+                <option value="BSIT 4C">BSIT 4C</option>
+                <option value="BSIT 4D">BSIT 4D</option>
+                <option value="BSIT 4E">BSIT 4E</option>
+                <option value="BSIT 4F">BSIT 4F</option>
+              </select>
+              <p class="field-error" id="section-error" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email"
+              placeholder="e.g. name@gmail.com" required
+              aria-describedby="email-hint email-error">
+            <p class="field-hint" id="email-hint">Use your own email, such as name@gmail.com.</p>
+            <p class="field-error" id="email-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="new-password"
+              placeholder="Create a password" required minlength="8"
+              aria-describedby="password-error">
+            <p class="field-error" id="password-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="confirm-password">Confirm Password</label>
+            <input id="confirm-password" name="confirmPassword" type="password"
+              autocomplete="new-password" placeholder="Enter your password again" required
+              aria-describedby="confirm-password-error">
+            <p class="field-error" id="confirm-password-error" aria-live="polite"></p>
+          </div>
+
+          <p class="privacy-note">
+            Passwords need at least 8 characters with a number. Your location is only checked during attendance.
+          </p>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          <button class="submit-button" type="submit">
+            Create account <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <p class="login-prompt">Already registered? <a href="./student_login.html">Go to Login</a></p>
+      </section>
+
+      <footer class="page-footer">PSITS Attendance <span aria-hidden="true">·</span> Student check-in</footer>
+    </main>
+  </body>
+</html>

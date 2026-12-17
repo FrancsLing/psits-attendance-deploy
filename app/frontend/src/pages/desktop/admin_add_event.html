@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1e46c2">
+  <title>Add Event | PSITS Officer Workspace</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../../styles/desktop/admin-dashboard.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script type="module" src="../../scripts/desktop/admin-add-event.js"></script>
+</head>
+<body>
+  <div class="desktop-shell">
+    <aside class="sidebar" aria-label="Workspace Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo-wrap">
+          <img src="../../assets/PSITS_Logo.png" alt="PSITS Logo">
+        </div>
+        <div class="brand-copy">
+          <strong class="brand-title">PSITS</strong>
+          <span class="brand-subtitle">CAMPUS ATTENDANCE</span>
+        </div>
+      </div>
+
+      <p class="sidebar-section-label">WORKSPACE</p>
+
+      <nav class="sidebar-nav" aria-label="Officer views">
+        <a class="nav-item" href="./admin_dashboard.html">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+          </span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+
+        <a class="nav-item active" href="./admin_add_event.html" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+              <path d="M16 2v4"></path>
+              <path d="M8 2v4"></path>
+              <path d="M3 10h18"></path>
+            </svg>
+          </span>
+          <span class="nav-label">Add event</span>
+        </a>
+
+        <a class="nav-item" href="./admin_signout_code.html">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 7V5a2 2 0 0 1 2-2h2"></path>
+              <path d="M16 3h2a2 2 0 0 1 2 2v2"></path>
+              <path d="M20 17v2a2 2 0 0 1-2 2h-2"></path>
+              <path d="M8 21H6a2 2 0 0 1-2-2v-2"></path>
+              <rect x="8" y="8" width="8" height="8" rx="1.2"></rect>
+            </svg>
+          </span>
+          <span class="nav-label">Sign-out code</span>
+        </a>
+
+        <a class="nav-item" href="./admin_add_officers.html">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </span>
+          <span class="nav-label">Add officers</span>
+          <span id="sidebarOfficersDot" class="nav-dot hidden" aria-hidden="true"></span>
+        </a>
+
+        <a class="nav-item" href="./admin_attendance_logs.html">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="8" y1="13" x2="16" y2="13"></line>
+              <line x1="8" y1="17" x2="14" y2="17"></line>
+            </svg>
+          </span>
+          <span class="nav-label">Attendance Logs</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="officer-profile-card">
+          <span class="officer-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l7 3v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3z"></path>
+              <path d="m9.5 12 1.7 1.7 3.3-3.5"></path>
+            </svg>
+          </span>
+          <div class="officer-profile-copy">
+            <strong id="sidebarOfficerName">PSITS Officer</strong>
+            <span id="sidebarOfficerRole">PSITS Officer</span>
+          </div>
+        </div>
+
+        <div class="sidebar-footer-actions">
+          <a class="sidebar-student-link" href="../studentdashboard.html" title="Open Student Time In & Time Out">
+            My Attendance
+          </a>
+          <button id="desktopSignOutBtn" class="sign-out-btn" type="button" title="Sign out">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Sign out</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <main class="workspace-main">
+        <div id="globalAlertBanner" class="global-alert hidden" role="status" aria-live="polite"></div>
+
+        <section class="view-panel active" aria-labelledby="addEventHeading">
+          <header class="page-header">
+            <div>
+              <p class="breadcrumb">WORKSPACE / EVENTS / ADD EVENT</p>
+              <h1 id="addEventHeading">Add event</h1>
+              <p id="addEventSubtitle" class="page-subtitle">Enter basic details and schedule for student attendance.</p>
+            </div>
+            <span id="addEventDraftBadge" class="soft-pill">Draft</span>
+          </header>
+
+          <div class="wizard-stepper" role="tablist" aria-label="Event creation steps">
+            <button class="stepper-tab active" type="button" data-step="1" role="tab" aria-selected="true">
+              <span class="step-num">01</span>
+              <span>Event details</span>
+            </button>
+            <button class="stepper-tab" type="button" data-step="2" role="tab" aria-selected="false">
+              <span class="step-num">02</span>
+              <span>Location &amp; radius</span>
+            </button>
+            <button class="stepper-tab" type="button" data-step="3" role="tab" aria-selected="false">
+              <span class="step-num">03</span>
+              <span>View preview</span>
+            </button>
+          </div>
+
+          <div class="two-col-grid">
+            <article class="surface-card wizard-main-card">
+              <div id="wizardStep1" class="wizard-step active">
+                <div class="step-card-header">
+                  <span class="step-eyebrow">STEP 01 OF 03 / EVENT DETAILS</span>
+                  <h2>Basic event details</h2>
+                  <p>Set the event title, date, and attendance schedule for all BSIT students.</p>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-field form-field-full">
+                    <label for="eventTitleInput">Event title</label>
+                    <input id="eventTitleInput" type="text" maxlength="100" placeholder="Enter event title" autocomplete="off">
+                  </div>
+
+                  <div class="form-field">
+                    <label for="eventDateInput">Event date</label>
+                    <input id="eventDateInput" type="date">
+                  </div>
+
+                  <div class="form-field">
+                    <label for="eventAudienceSelect">Target section / audience</label>
+                    <select id="eventAudienceSelect" class="select-control">
+                      <option value="All BSIT Students">All BSIT Students</option>
+                    </select>
+                    <input
+                      id="eventAudienceCustomInput"
+                      class="input-control hidden"
+                      type="text"
+                      maxlength="60"
+                      placeholder="Enter section (e.g., BSIT-2E)"
+                      autocomplete="off"
+                    >
+                  </div>
+
+                  <div class="form-field">
+                    <label for="eventStartTimeInput">Start time</label>
+                    <input id="eventStartTimeInput" type="time">
+                  </div>
+
+                  <div class="form-field">
+                    <label for="eventLateTimeInput">Late after</label>
+                    <input id="eventLateTimeInput" type="time">
+                  </div>
+
+                  <div class="form-field">
+                    <label for="eventEndTimeInput">End time</label>
+                    <input id="eventEndTimeInput" type="time">
+                  </div>
+                </div>
+
+                <p id="step1ValidationMsg" class="inline-feedback hidden"></p>
+
+                <div class="wizard-actions">
+                  <button id="btnResetWizard" class="btn-secondary" type="button">Reset form</button>
+                  <button id="btnStep1Next" class="btn-primary" type="button">Next: Location &amp; radius &rarr;</button>
+                </div>
+              </div>
+
+              <div id="wizardStep2" class="wizard-step">
+                <div class="step-card-header">
+                  <span class="step-eyebrow">STEP 02 OF 03 / LOCATION &amp; RADIUS</span>
+                  <h2>Define the check-in zone</h2>
+                  <p>Choose where students can record their attendance.</p>
+                </div>
+
+                <div class="location-builder-grid">
+                  <div class="map-column">
+                    <div id="desktopLocationMap" class="leaflet-zone-map" aria-label="Campus check-in location map"></div>
+
+                    <div class="radius-control-block">
+                      <div class="radius-label-row">
+                        <span class="radius-heading">Allowed radius</span>
+                        <strong id="radiusDisplayValue" class="radius-readout">30m</strong>
+                      </div>
+                      <input id="eventRadiusRange" type="range" min="0" max="3" step="1" value="1" aria-label="Allowed geofence radius in meters">
+                      <div class="radius-presets" role="group" aria-label="Quick radius presets">
+                        <button class="preset-chip" type="button" data-radius="15">15m</button>
+                        <button class="preset-chip active" type="button" data-radius="30">30m</button>
+                        <button class="preset-chip" type="button" data-radius="60">60m</button>
+                        <button class="preset-chip" type="button" data-radius="100">100m</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="location-fields-column">
+                    <div class="form-field">
+                      <label for="eventLocationInput">Location name</label>
+                      <input id="eventLocationInput" type="text" maxlength="100" placeholder="Enter venue or building name" autocomplete="off">
+                    </div>
+
+                    <div class="info-callout">
+                      <strong>Location-based attendance</strong>
+                      <p>Students must be inside the selected check-in zone to record their attendance.</p>
+                      <p id="locationHelpSummary">Adjust the allowed radius below the map. The current selection is 30m.</p>
+                    </div>
+
+                    <div class="radius-options-note">
+                      <strong>Available radius options</strong>
+                      <p class="preset-summary-line">15m &middot; 30m &middot; 60m &middot; 100m</p>
+                      <p>The shaded area marks the attendance zone around the location pin. Click anywhere on the map or drag the pin to move the zone.</p>
+                    </div>
+
+                    <div class="coords-utility-row">
+                      <span id="selectedCoordsText" class="coords-text">10.71850, 123.81978</span>
+                      <button id="btnUseMyLocation" class="btn-outline-sm" type="button">Use my GPS</button>
+                    </div>
+                  </div>
+                </div>
+
+                <p id="step2ValidationMsg" class="inline-feedback hidden"></p>
+
+                <div class="wizard-actions">
+                  <button id="btnStep2Back" class="btn-secondary" type="button">&larr; Back: Event details</button>
+                  <div class="wizard-actions-right">
+                    <button id="btnSaveDraft" class="btn-secondary" type="button">Save draft</button>
+                    <button id="btnStep2Next" class="btn-primary" type="button">Next: View preview &rarr;</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="wizardStep3" class="wizard-step">
+                <div class="step-card-header">
+                  <span class="step-eyebrow">STEP 03 OF 03 / VIEW PREVIEW</span>
+                  <h2>View preview &amp; publish</h2>
+                  <p>Review the event setup and publish it so students can check in and use rotating sign-out codes.</p>
+                </div>
+
+                <div class="publish-summary-grid">
+                  <div class="summary-tile">
+                    <span>EVENT TITLE</span>
+                    <strong id="reviewEventTitle">&mdash;</strong>
+                  </div>
+                  <div class="summary-tile">
+                    <span>AUDIENCE</span>
+                    <strong id="reviewEventAudience">All BSIT Students</strong>
+                  </div>
+                  <div class="summary-tile">
+                    <span>DATE &amp; SCHEDULE</span>
+                    <strong id="reviewEventSchedule">&mdash;</strong>
+                  </div>
+                  <div class="summary-tile">
+                    <span>CHECK-IN ZONE</span>
+                    <strong id="reviewEventZone">&mdash;</strong>
+                  </div>
+                </div>
+
+                <div class="info-callout">
+                  <strong>Automatic 4-digit rotating code</strong>
+                  <p>Once published, a rotating 4-digit student time-out code is automatically generated and refreshes every 5 minutes throughout the session.</p>
+                </div>
+
+                <p id="publishEventMessage" class="inline-feedback hidden"></p>
+
+                <div class="wizard-actions">
+                  <button id="btnStep3Back" class="btn-secondary" type="button">&larr; Back: Location &amp; radius</button>
+                  <button id="btnPublishEvent" class="btn-primary" type="button">Publish event &rarr;</button>
+                </div>
+              </div>
+            </article>
+
+            <aside class="wizard-side-column">
+              <article class="surface-card preview-card">
+                <span class="preview-eyebrow">STUDENT PREVIEW</span>
+                <div class="student-preview-banner">
+                  <span class="preview-chip">CAMPUS EVENT</span>
+                  <h3 id="previewEventTitle">Untitled Campus Event</h3>
+                  <p>Connect. Learn. Verify Attendance.</p>
+                </div>
+
+                <dl class="preview-meta-list">
+                  <div>
+                    <dt>AUDIENCE</dt>
+                    <dd id="previewEventAudience">All BSIT Students</dd>
+                  </div>
+                  <div>
+                    <dt>DATE</dt>
+                    <dd id="previewEventDate">Select a date</dd>
+                  </div>
+                  <div>
+                    <dt>TIME</dt>
+                    <dd id="previewEventTime">Select time window</dd>
+                  </div>
+                  <div>
+                    <dt>VENUE</dt>
+                    <dd id="previewEventLocation">Specify check-in location</dd>
+                  </div>
+                </dl>
+                <p class="preview-hosted-note">Hosted by PSITS &middot; BSIT Department</p>
+              </article>
+
+              <article class="info-callout side-next-card">
+                <strong id="previewNextCardTitle">Next: Define check-in zone</strong>
+                <p id="previewNextCardDesc">Your event details stay saved as you move through each step of setup.</p>
+              </article>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <footer class="workspace-footer">
+        <span>PSITS &middot; BSIT Department</span>
+        <span>Campus access &middot; Verified attendance</span>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

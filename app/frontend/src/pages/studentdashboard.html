@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B1528">
+  <title>PSITS Student Attendance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/shared/studentdashboard.css">
+  <link rel="stylesheet" href="../styles/desktop/studentdashboard.css" media="(min-width: 700px)">
+  <script type="module" src="../scripts/studentdashboard.js"></script>
+</head>
+<body>
+  <main class="phone-page">
+    <header class="hero">
+      <div class="topline">
+        <span class="brand">PSITS / STUDENT MEMBER</span>
+        <button id="btn-logout" class="logout" type="button">Sign out</button>
+      </div>
+      <p class="welcome-label">YOUR ATTENDANCE</p>
+      <h1 id="student-greeting">Hi, Student.</h1>
+      <p id="student-profile-line" class="profile-line">BSIT • Member ID —</p>
+    </header>
+
+    <section class="content">
+      <section class="session-card" aria-labelledby="session-title">
+        <div class="session-top">
+          <span id="session-open-badge" class="open-pill"><span></span> OPEN</span>
+          <span id="session-date" class="session-date">—</span>
+        </div>
+        <h2 id="session-title">Loading active session...</h2>
+        <p id="session-section" class="session-section">PSITS Event</p>
+        <div class="session-divider"></div>
+        <div class="session-time">
+          <span class="small-icon" aria-hidden="true">◷</span>
+          <span id="session-schedule">Schedule loading...</span>
+        </div>
+        <p id="session-extra" class="session-extra"></p>
+      </section>
+
+      <section id="location-card" class="location-card" aria-live="polite">
+        <div class="location-heading">
+          <span class="location-symbol" aria-hidden="true">⌖</span>
+          <span id="location-label">LIVE LOCATION</span>
+          <span id="location-state" class="location-state">NOT VERIFIED</span>
+        </div>
+        <strong id="location-title">Enable your location</strong>
+        <p id="location-detail">Your location is checked only when you use attendance.</p>
+        <button id="btn-enable-location" class="text-action" type="button">Verify my location</button>
+      </section>
+
+      <section class="attendance-panel">
+        <h3 id="attendance-heading">Your attendance starts here.</h3>
+        <p id="attendance-instruction">Stay inside the 30m zone to check in. Time-out unlocks after a successful time-in.</p>
+
+        <div id="record-status" class="record-status hidden">
+          <div class="record-row">
+            <span>TIME IN</span>
+            <strong id="record-time-in">—</strong>
+          </div>
+          <div class="record-row">
+            <span>TIME OUT</span>
+            <strong id="record-time-out">Not yet recorded</strong>
+          </div>
+        </div>
+
+        <button id="btn-time-in" class="primary-button" type="button" disabled>Time In</button>
+        <button id="btn-time-out" class="secondary-button" type="button" disabled>Time Out</button>
+        <button id="btn-done" class="primary-button hidden" type="button">Done</button>
+        <p class="privacy-note">GPS is used to verify your presence within the event venue.</p>
+      </section>
+    </section>
+  </main>
+
+  <div id="modal-timeout" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="timeout-title">
+    <section class="code-sheet">
+      <div class="sheet-handle"></div>
+      <button id="close-timeout" class="close-modal" type="button" aria-label="Close">×</button>
+      <p class="modal-kicker">PSITS ATTENDANCE</p>
+      <h2 id="timeout-title">Enter 4-Digit Code</h2>
+      <p class="modal-description">Ask your PSITS Officer for the active time-out code.</p>
+      <div class="code-input-wrap">
+        <input id="timeout-code-input" class="code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" minlength="4" placeholder="— — — —" aria-label="Four digit time-out code">
+      </div>
+      <p id="code-help" class="code-help">Your location will be verified again before Time Out.</p>
+      <button id="confirm-timeout" class="primary-button" type="button">Verify &amp; Time Out</button>
+      <button id="cancel-timeout" class="cancel-button" type="button">Cancel</button>
+    </section>
+  </div>
+
+  <div id="complete-screen" class="completion-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="complete-title">
+    <section class="completion-card">
+      <div class="success-mark">✓</div>
+      <p class="modal-kicker">PSITS / STUDENT MEMBER</p>
+      <h2 id="complete-title">All accounted for.</h2>
+      <p id="complete-event" class="completion-event">Attendance completed</p>
+      <div class="completion-times">
+        <div><span>TIME IN</span><strong id="complete-time-in">—</strong></div>
+        <div><span>TIME OUT</span><strong id="complete-time-out">—</strong></div>
+      </div>
+      <span id="complete-status" class="complete-pill">Present</span>
+      <button id="close-completion" class="primary-button" type="button">Done</button>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>

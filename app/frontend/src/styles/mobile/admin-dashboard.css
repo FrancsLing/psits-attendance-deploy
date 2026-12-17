@@ -1,0 +1,260 @@
+.card-topline-left {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.status-pill-closed {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.status-pill-cancelled {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.audience-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 20px;
+  background: #eef2ff;
+  color: #3730a3;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.session-card-footer {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.session-card-footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.session-card-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.card-action-btn {
+  border: 1px solid #d8e1f0;
+  background: #fff;
+  color: #1e293b;
+  border-radius: 7px;
+  padding: 5px 10px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.card-action-btn:hover:not(:disabled) {
+  background: #f8fafc;
+}
+
+.card-action-btn.edit-btn {
+  border-color: #c7d7fe;
+  background: #eff4ff;
+  color: #2862ed;
+}
+
+.card-action-btn.warn-btn {
+  border-color: #fde68a;
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.card-action-btn.cancel-btn {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.card-action-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 14px;
+  background: rgba(11, 21, 40, .52);
+}
+
+.sheet-backdrop[hidden] {
+  display: none;
+}
+
+.modal-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 410px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 14px 18px 20px;
+  border-radius: 20px 20px 14px 14px;
+  background: #fff;
+  box-shadow: 0 -10px 36px rgba(15, 23, 42, .18);
+}
+
+.sheet-handle {
+  width: 36px;
+  height: 4px;
+  margin: 0 auto 12px;
+  border-radius: 999px;
+  background: #cbd5e1;
+}
+
+.sheet-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sheet-eyebrow {
+  margin: 0;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+.modal-sheet h2 {
+  margin: 4px 0 12px;
+  color: #172033;
+  font-size: 18px;
+}
+
+.sheet-form {
+  display: grid;
+  gap: 10px;
+}
+
+.sheet-field label {
+  display: block;
+  margin-bottom: 4px;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.sheet-field input,
+.sheet-field select {
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid #dfe5f0;
+  border-radius: 8px;
+  background: #fff;
+  color: #172033;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.sheet-field input:focus,
+.sheet-field select:focus {
+  border-color: #8baafa;
+  box-shadow: 0 0 0 2px #eaf0ff;
+}
+
+.sheet-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.sheet-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sheet-error {
+  margin: 2px 0 0;
+  color: #b91c1c;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sheet-error:empty {
+  display: none;
+}
+
+.sheet-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.sheet-cancel-btn,
+.sheet-save-btn {
+  height: 42px;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sheet-cancel-btn {
+  border: 1px solid #dfe5f0;
+  background: #fff;
+  color: #475569;
+}
+
+.sheet-save-btn {
+  border: 0;
+  background: #2862ed;
+  color: #fff;
+}
+
+.sheet-save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (min-width: 600px) {
+  .sheet-backdrop {
+    align-items: center;
+  }
+
+  .modal-sheet {
+    border-radius: 18px;
+  }
+}

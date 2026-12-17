@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111a30">
+  <title>Create a session | PSITS Attendance</title>
+  <link rel="stylesheet" href="../../styles/mobile/create-session.css">
+  <script type="module" src="../../scripts/mobile/create-session.js"></script>
+</head>
+<body>
+  <main class="create-session-page">
+    <header class="page-header">
+      <a class="back-link" href="./admin_dashboard_mobile.html" aria-label="Back to attendance dashboard">
+        <span aria-hidden="true">&lsaquo;</span> PSITS / ATTENDANCE
+      </a>
+      <h1>Create a session</h1>
+      <p class="step-label">STEP 01 OF 03 <span aria-hidden="true">/</span> SESSION DETAILS</p>
+    </header>
+
+    <form class="session-form" id="createSessionForm">
+      <div class="field">
+        <label for="sessionTitle">Session Title</label>
+        <input id="sessionTitle" name="title" type="text" required>
+      </div>
+
+      <div class="field">
+        <label for="sessionAudience">Audience / Target Section</label>
+        <select id="sessionAudience" name="audience">
+          <option value="All BSIT Students">All BSIT Students</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="sessionDate">Date</label>
+        <input id="sessionDate" name="date" type="date" required>
+      </div>
+
+      <div class="time-row">
+        <div class="field">
+          <label for="startTime">Start time</label>
+          <input id="startTime" name="startTime" type="time" required>
+        </div>
+        <div class="field">
+          <label for="lateTime">Late cutoff time</label>
+          <input id="lateTime" name="lateTime" type="time" required>
+        </div>
+      </div>
+
+      <div class="field end-time-field">
+        <label for="endTime">End time</label>
+        <input id="endTime" name="endTime" type="time" required>
+      </div>
+
+      <p class="late-note">Check-ins after the selected cutoff time are marked Late.</p>
+      <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+      <button class="next-button" type="submit">Next: Set Location</button>
+    </form>
+  </main>
+</body>
+</html>

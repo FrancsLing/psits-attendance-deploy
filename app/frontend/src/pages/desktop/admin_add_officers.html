@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1e46c2">
+  <title>Add Officers | PSITS Officer Workspace</title>
+  <link rel="stylesheet" href="../../styles/desktop/admin-dashboard.css">
+  <script type="module" src="../../scripts/desktop/admin-add-officers.js"></script>
+</head>
+<body>
+  <div class="desktop-shell">
+    <aside class="sidebar" aria-label="Workspace Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo-wrap">
+          <img src="../../assets/PSITS_Logo.png" alt="PSITS Logo">
+        </div>
+        <div class="brand-copy">
+          <strong class="brand-title">PSITS</strong>
+          <span class="brand-subtitle">CAMPUS ATTENDANCE</span>
+        </div>
+      </div>
+
+      <p class="sidebar-section-label">WORKSPACE</p>
+
+      <nav class="sidebar-nav" aria-label="Officer views">
+        <a class="nav-item" href="./admin_dashboard.html">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+          </span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+
+        <a class="nav-item" href="./admin_add_event.html">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+              <path d="M16 2v4"></path>
+              <path d="M8 2v4"></path>
+              <path d="M3 10h18"></path>
+            </svg>
+          </span>
+          <span class="nav-label">Add event</span>
+        </a>
+
+        <a class="nav-item" href="./admin_signout_code.html">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 7V5a2 2 0 0 1 2-2h2"></path>
+              <path d="M16 3h2a2 2 0 0 1 2 2v2"></path>
+              <path d="M20 17v2a2 2 0 0 1-2 2h-2"></path>
+              <path d="M8 21H6a2 2 0 0 1-2-2v-2"></path>
+              <rect x="8" y="8" width="8" height="8" rx="1.2"></rect>
+            </svg>
+          </span>
+          <span class="nav-label">Sign-out code</span>
+        </a>
+
+        <a class="nav-item active" href="./admin_add_officers.html" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </span>
+          <span class="nav-label">Add officers</span>
+          <span id="sidebarOfficersDot" class="nav-dot hidden" aria-hidden="true"></span>
+        </a>
+
+        <a class="nav-item" href="./admin_attendance_logs.html">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="8" y1="13" x2="16" y2="13"></line>
+              <line x1="8" y1="17" x2="14" y2="17"></line>
+            </svg>
+          </span>
+          <span class="nav-label">Attendance Logs</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="officer-profile-card">
+          <span class="officer-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l7 3v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3z"></path>
+              <path d="m9.5 12 1.7 1.7 3.3-3.5"></path>
+            </svg>
+          </span>
+          <div class="officer-profile-copy">
+            <strong id="sidebarOfficerName">PSITS Officer</strong>
+            <span id="sidebarOfficerRole">PSITS Officer</span>
+          </div>
+        </div>
+
+        <div class="sidebar-footer-actions">
+          <a class="sidebar-student-link" href="../studentdashboard.html" title="Open Student Time In & Time Out">
+            My Attendance
+          </a>
+          <button id="desktopSignOutBtn" class="sign-out-btn" type="button" title="Sign out">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Sign out</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <main class="workspace-main">
+        <div id="globalAlertBanner" class="global-alert hidden" role="status" aria-live="polite"></div>
+
+        <section class="view-panel active" aria-labelledby="addOfficersHeading">
+          <header class="page-header">
+            <div>
+              <p class="breadcrumb">WORKSPACE / ADD OFFICERS</p>
+              <h1 id="addOfficersHeading">Add officers</h1>
+              <p class="page-subtitle">Find a student by ID number and give their account officer access.</p>
+            </div>
+          </header>
+
+          <div class="two-col-grid">
+            <div class="officers-main-stack">
+              <article class="surface-card">
+                <div class="card-section-head">
+                  <h2>Find a student</h2>
+                  <p>Enter the student's ID number as registered.</p>
+                </div>
+
+                <form id="findStudentForm" class="search-id-row">
+                  <div class="form-field search-input-wrap">
+                    <label for="officerSearchInput">Student ID number</label>
+                    <input id="officerSearchInput" type="text" placeholder="e.g. 5250607" autocomplete="off">
+                  </div>
+                  <button id="btnFindStudent" class="btn-primary btn-find-align" type="submit">Find student</button>
+                </form>
+                <p class="field-hint">Only registered student accounts can be added as officers.</p>
+                <p id="officerSearchMessage" class="inline-feedback hidden"></p>
+              </article>
+
+              <article id="matchingStudentCard" class="surface-card hidden">
+                <div class="matching-card-top">
+                  <strong>Matching student</strong>
+                  <span id="matchingAccountBadge" class="badge-pill badge-success">Account found</span>
+                </div>
+
+                <h2 id="matchingStudentName" class="matching-name">&mdash;</h2>
+
+                <div class="matching-meta-strip">
+                  <div>
+                    <span>STUDENT ID</span>
+                    <strong id="matchingStudentId">&mdash;</strong>
+                  </div>
+                  <div>
+                    <span>YEAR &amp; SECTION</span>
+                    <strong id="matchingStudentSection">&mdash;</strong>
+                  </div>
+                  <div>
+                    <span>CURRENT ROLE</span>
+                    <strong id="matchingStudentRole">Student</strong>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="officerPositionSelect">Officer position</label>
+                  <select id="officerPositionSelect" class="select-control">
+                    <option value="Secretary">Secretary</option>
+                    <option value="President">President</option>
+                    <option value="Vice President">Vice President</option>
+                    <option value="Treasurer">Treasurer</option>
+                    <option value="Auditor">Auditor</option>
+                    <option value="P.R.O.">P.R.O.</option>
+                    <option value="Business Manager">Business Manager</option>
+                    <option value="PSITS Officer">PSITS Officer</option>
+                  </select>
+                </div>
+
+                <div class="info-callout">
+                  <strong>Review before adding</strong>
+                  <p id="matchingReviewText">This student will be added as a PSITS officer and retain Time In &amp; Time Out access.</p>
+                </div>
+
+                <div class="wizard-actions">
+                  <button id="btnCancelOfficer" class="btn-secondary" type="button">Cancel</button>
+                  <button id="btnConfirmAddOfficer" class="btn-primary" type="button">Add officer &rarr;</button>
+                </div>
+              </article>
+
+              <article class="surface-card">
+                <div class="card-section-head">
+                  <h2>Current PSITS officers</h2>
+                  <p>Officers have portal access while keeping student Time In &amp; Time Out privileges.</p>
+                </div>
+                <div id="currentOfficersList" class="officers-list"></div>
+              </article>
+            </div>
+
+            <aside class="officers-side-stack">
+              <article class="surface-card side-access-card">
+                <h2>Officer access</h2>
+                <p class="muted-sub">The selected account will be able to:</p>
+                <ul class="access-capability-list">
+                  <li>
+                    <strong>Manage events</strong>
+                    <span>Create and set up campus events.</span>
+                  </li>
+                  <li>
+                    <strong>View attendance logs</strong>
+                    <span>Review student arrivals and departures.</span>
+                  </li>
+                  <li>
+                    <strong>Access sign-out codes</strong>
+                    <span>View the current event authentication code.</span>
+                  </li>
+                  <li>
+                    <strong>Student Time In &amp; Time Out</strong>
+                    <span>Keep checking in to campus events as a student.</span>
+                  </li>
+                </ul>
+              </article>
+
+              <article class="info-callout">
+                <strong>No new account needed</strong>
+                <p>Officer access is added to the student's existing account. Their student ID and profile stay the same.</p>
+              </article>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <footer class="workspace-footer">
+        <span>PSITS &middot; BSIT Department</span>
+        <span>Campus access &middot; Verified attendance</span>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

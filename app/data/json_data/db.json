@@ -1,0 +1,64 @@
+{
+  "users": [
+    {
+      "id": "admin-1",
+      "fullName": "PSITS Admin",
+      "studentId": "1000001",
+      "section": "ADMIN",
+      "email": "admin@psits.local",
+      "password": "admin1234",
+      "role": "admin",
+      "createdAt": "2026-12-07T00:00:00.000Z"
+    },
+    {
+      "id": "usr-e62eca78",
+      "fullName": "Luis Lorenz E. Zafra",
+      "studentId": "5250567",
+      "section": "BSIT-2E",
+      "email": "zuckmezuckerchan@gmail.com",
+      "password": "ilovekurtyz123",
+      "role": "student",
+      "createdAt": "2026-12-17T03:01:47.133Z"
+    },
+    {
+      "id": "usr-61c09a63",
+      "fullName": "Trisha Gadia",
+      "studentId": "5250590",
+      "section": "BSIT-2E",
+      "email": "gadiatrisha33@gmail.com",
+      "password": "okayokay",
+      "role": "student",
+      "createdAt": "2026-12-17T03:06:09.322Z"
+    },
+    {
+      "id": "usr-54b9e402",
+      "fullName": "Kimberly Kate Rabungue",
+      "studentId": "5250557",
+      "section": "BSIT-2E",
+      "email": "kimberlyrabungue@gmail.com",
+      "password": "rbng053007",
+      "role": "student",
+      "createdAt": "2026-12-17T03:13:36.330Z"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "sess-d7454030",
+      "title": "QA Testing Session",
+      "audience": "All BSIT Students",
+      "date": "2026-12-20",
+      "startTime": "08:00",
+      "lateTime": "08:15",
+      "endTime": "09:00",
+      "locationName": "BSIT Building-QA Session",
+      "latitude": 10.718498225774942,
+      "longitude": 123.81978073606528,
+      "radius": 30,
+      "status": "open",
+      "codeSecret": "e375255280c3c36e5f43b21d222eb101",
+      "createdAt": "2026-12-17T04:13:07.369Z"
+    }
+  ],
+  "attendanceRecords": [],
+  "auditLogs": []
+}

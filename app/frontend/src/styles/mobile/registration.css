@@ -1,0 +1,29 @@
+.registration-layout {
+  padding: 0 15px 20px;
+}
+
+.registration-header {
+  width: calc(100% + 30px);
+  min-height: 240px;
+  padding: 20px 20px 61px;
+}
+
+.header-copy {
+  margin-top: 33px;
+}
+
+.header-copy > p:last-child {
+  max-width: 280px;
+  font-size: 14px;
+}
+
+.registration-card {
+  margin-top: -39px;
+  padding: 26px 21px 23px;
+  border-radius: 15px;
+}
+
+.field-row {
+  grid-template-columns: 1fr;
+  gap: 0;
+}

@@ -1,0 +1,19 @@
+body {
+  padding: 24px 0;
+}
+
+.app {
+  min-height: calc(100vh - 48px);
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(22, 35, 62, .10);
+}
+
+.create-button {
+  position: absolute;
+  bottom: 48px;
+}
+
+.footer-note {
+  position: absolute;
+  bottom: 28px;
+}
